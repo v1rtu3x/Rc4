@@ -1,5 +1,7 @@
 # RC4
 
+> **Educational / maintenance status.** This repository is a small C implementation and example for studying RC4's KSA/PRGA flow. It is not a production cryptographic library and should not be used to protect data.
+
 A simple implementation of the RC4 (Rivest Cipher 4) stream cipher.
 
 ## Overview
@@ -37,6 +39,23 @@ git clone https://github.com/v1rtu3x/Rc4.git
 cd Rc4
 ```
 
+### Build the library and example
+
+The repository's `Makefile` builds the shared object `rc4.so` and the executable example:
+
+```bash
+make
+./example
+```
+
+The example in `example.c` initializes RC4 with the literal key `Socrates`, encrypts the sample string `I only know I know Nothing.`, initializes a fresh state, and decrypts it again. It demonstrates the symmetric API; matching plaintext is not a security result.
+
+Remove generated build outputs with:
+
+```bash
+make clean
+```
+
 ### Security Notice
 
-RC4 is considered cryptographically insecure and should not be used in production systems. This implementation is intended for learning and experimentation only.
+RC4 is cryptographically insecure because of its keystream biases and other known weaknesses. This implementation has no authenticated format, nonce handling, key derivation, or misuse resistance. Use it only for learning and experimentation; choose a reviewed modern authenticated-encryption construction for real systems.
